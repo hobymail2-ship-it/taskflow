@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr" id="pro1">
+<head>
+    <meta charset="UTF-8">
+    <title>TaskFlow</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 400px;
+            margin: auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #ff6600;
+        }
+
+        input {
+            padding: 10px;
+            width: 70%;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px;
+            background-color: #ff6600;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #e65c00;
+        }
+
+        li {
+            margin-top: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+	
+    <div class="container">
+        <h1>TaskFlow</h1>
+
+        <input type="text" id="taskInput" placeholder="Ajouter une tâche">
+        <button onclick="addTask()">Ajouter</button>
+		<p id="compteur">0 tâche</p>
+        <ul id="listeTaches"></ul>
+    </div>
+
+    <script>
+function addTask() {
+    var input = document.getElementById("taskInput");
+    var valeur = input.value;
+
+    if (valeur === "") {
+        alert("Veuillez entrer une tâche !");
+        return;
+    }
+
+    var li = document.createElement("li");
+
+    // Texte de la tâche
+    var span = document.createElement("span");
+    span.textContent = valeur;
+
+    // Bouton supprimer
+    var btn = document.createElement("button");
+    btn.textContent = "❌";
+    btn.style.marginLeft = "10px";
+
+    btn.onclick = function() {
+        li.remove();
+        updateCounter();
+        saveTasks();
+    };
+
+    // Marquer comme terminé
+    span.onclick = function() {
+        span.classList.toggle("done");
+        saveTasks();
+    };
+
+    li.appendChild(span);
+    li.appendChild(btn);
+
+    document.getElementById("listeTaches").appendChild(li);
+
+    input.value = "";
+
+    updateCounter();
+    saveTasks();
+}
+
+// Mettre à jour le compteur
+function updateCounter() {
+    var total = document.querySelectorAll("#listeTaches li").length;
+    document.getElementById("compteur").textContent = total + " tâche(s)";
+}
+
+// Sauvegarder
+function saveTasks() {
+    localStorage.setItem("tasks", document.getElementById("listeTaches").innerHTML);
+}
+
+// Charger
+function loadTasks() {
+    var data = localStorage.getItem("tasks");
+    if (data) {
+        document.getElementById("listeTaches").innerHTML = data;
+    }
+    updateCounter();
+}
+
+loadTasks();
+</script>
+
+</body>
+</html>
